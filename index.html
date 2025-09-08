@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TechEstate — CSS Module Demo</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Internal CSS (demo only) -->
+  <style>
+    /* Example: internal style (avoid in real projects) */
+    .internal-note { color: #6b7280; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <!-- Page wrapper to allow dark theme demo by toggling .dark on body -->
+  <header class="site-header sticky">
+    <nav class="nav container">
+      <a class="logo" href="#">TechEstate</a>
+
+      <ul class="nav-links">
+        <li><a href="#listings">Listings</a></li>
+        <li><a href="#features">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a class="button small" href="#contact">Get Started</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container content">
+        <h1 class="hero-title upper">Find your next home</h1>
+        <p class="hero-subtitle">Hand-picked properties with transparent pricing.</p>
+        <div class="actions">
+          <a class="button" href="#listings">Browse Listings</a>
+          <a class="button ghost" href="#features">Learn More</a>
+        </div>
+        <p class="internal-note">This line is styled by internal CSS (demo).</p>
+        <p style="color: #b63b3b;">This sentence uses inline CSS (demo; don’t do this in real apps).</p>
+      </div>
+      <a href="#" class="to-top" title="Back to top">↑</a>
+    </section>
+
+    <!-- FEATURES (Flexbox) -->
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title center">Why choose TechEstate</h2>
+        <div class="features row">
+          <article class="feature card hover-lift">
+            <h3 class="feature-title">Verified Listings</h3>
+            <p>Every property is verified and up-to-date.</p>
+          </article>
+          <article class="feature card hover-lift">
+            <h3 class="feature-title">Best Rates</h3>
+            <p>We compare market data to find fair prices.</p>
+          </article>
+          <article class="feature card hover-lift">
+            <h3 class="feature-title">Trusted Agents</h3>
+            <p>Chat with experienced, local professionals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS (CSS Grid) -->
+    <section id="listings" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Featured Listings</h2>
+
+        <div class="cards">
+          <article class="card property hover-lift">
+            <div class="property-media red-tint"></div>
+            <div class="property-body">
+              <h3 class="property-title">Modern Apartment</h3>
+              <p class="muted">2 Bed • 2 Bath • 1,100 sqft</p>
+              <div class="price-row">
+                <span class="price">₹75,00,000</span>
+                <button class="button small">View</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card property hover-lift">
+            <div class="property-media"></div>
+            <div class="property-body">
+              <h3 class="property-title">Cozy Cottage</h3>
+              <p class="muted">3 Bed • 2 Bath • 1,400 sqft</p>
+              <div class="price-row">
+                <span class="price">₹58,50,000</span>
+                <button class="button small">View</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card property hover-lift">
+            <div class="property-media"></div>
+            <div class="property-body">
+              <h3 class="property-title">City Penthouse</h3>
+              <p class="muted">4 Bed • 3 Bath • 2,000 sqft</p>
+              <div class="price-row">
+                <span class="price">₹1,80,00,000</span>
+                <button class="button small">View</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYOUT WITH GRID AREAS + STICKY SIDEBAR -->
+    <section class="section">
+      <div class="container grid-areas">
+        <div class="header card"><strong>Layout Header</strong></div>
+        <aside class="sidebar card">
+          <h4>Sticky Tips</h4>
+          <ul>
+            <li>Scroll to see me stick.</li>
+            <li>Position: <code>sticky</code></li>
+            <li>Top: <code>1rem</code></li>
+          </ul>
+        </aside>
+        <div class="main card">
+          <p>
+            This area demonstrates <code>grid-template-areas</code> and a sticky sidebar.
+            Resize the window to see responsiveness.
+          </p>
+        </div>
+        <footer class="footer card">Footer area inside grid layout.</footer>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title center">Contact us</h2>
+        <form class="form card">
+          <label class="label">Name
+            <input class="input" type="text" placeholder="Your name">
+          </label>
+          <label class="label">Email
+            <input class="input" type="email" placeholder="you@example.com">
+          </label>
+          <label class="label">Message
+            <textarea class="input" rows="4" placeholder="How can we help?"></textarea>
+          </label>
+          <button class="button" type="submit">Send</button>
+          <span class="small muted">We respond within 24 hours.</span>
+        </form>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE JAVASCRIPT DEMO SECTION -->
+<section class="section alt" id="js-demo">
+  <div class="container">
+    <h2 class="section-title center">Try JavaScript Interactions</h2>
+
+    <div class="form card" style="margin-bottom: 2rem;">
+      <label class="label">Enter your name:
+        <input id="nameInput" class="input" type="text" placeholder="Your name" />
+      </label>
+      <button class="button" onclick="sayHello()">Greet Me</button>
+      <p id="greeting" class="muted" style="margin-top: 1rem;"></p>
+    </div>
+
+    <div class="form card" style="margin-bottom: 2rem;">
+      <button class="button" onclick="changeBackground()">Change Background Color</button>
+    </div>
+
+    <div class="form card" style="margin-bottom: 2rem;">
+      <button class="button" onclick="printNumbers()">Print Numbers (1–5)</button>
+      <p id="numberOutput" class="muted" style="margin-top: 1rem;"></p>
+    </div>
+
+    <div class="form card">
+      <button class="button" onclick="toggleMessage()">Show/Hide Secret</button>
+      <p id="secretMessage" class="muted" style="display: none; margin-top: 1rem;">🎉 You found the secret message!</p>
+    </div>
+  </div>
+</section>
+</main>
+
+  <footer class="site-footer center">
+    <div class="container">
+      <p class="small muted">© <span id="year"></span> TechEstate • Built for CSS learning</p>
+      <p class="small muted">Toggle dark mode: add/remove <code>.dark</code> on <code>&lt;body&gt;</code> in dev tools.</p>
+    </div>
+  </footer>
+
+  <script>
+    // tiny helper to show current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
